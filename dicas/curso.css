@@ -1,0 +1,13 @@
+/* Course pages: used together with dicas.css */
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 28px;margin-top:32px;padding:22px 0;border-top:1px solid var(--navy);border-bottom:1px solid var(--navy)}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;line-height:1.2;font-variant-numeric:lining-nums;color:var(--navy);margin-top:2px;white-space:nowrap}
+.start{margin-top:28px}
+.start .btn{background:var(--navy);color:var(--cream)}
+.post ol li strong{font-weight:600;color:var(--navy)}
+.quote{margin-top:28px}
+.quote p{margin-top:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:25px;line-height:1.35;color:var(--navy)}
+.quote footer{display:block;background:none;padding:0;margin-top:8px;text-align:left;font-size:14px;letter-spacing:.02em;color:var(--muted)}
+.close h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:32px;line-height:1.15;color:var(--cream);margin-bottom:12px}
+.close p+p{margin-top:14px}
+@media (max-width:760px){.facts{grid-template-columns:auto auto;gap:16px}.facts dd{font-size:22px;white-space:normal}.quote p{font-size:23px}.btn{white-space:normal;text-align:center;line-height:1.5}}
