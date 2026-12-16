@@ -112,7 +112,9 @@
             "priceCurrency": "CAD",
             "itemOffered": {
               "@type": "Course",
+              "@id": "https://executiveclass.ca/preparacao-entrevista-emprego-canada/#course",
               "name": "The Interview Sprint",
+              "url": "https://executiveclass.ca/preparacao-entrevista-emprego-canada/",
               "description": "2 semanas · 3 horas de aula individual por semana · foco em entrevistas de emprego",
               "inLanguage": "en",
               "provider": {
@@ -263,6 +265,11 @@
       max-width: 640px; margin: 28px auto 0;
       font-size: 20px; color: rgba(244,239,227,.92); font-weight: 300;
     }
+    .hero-offer {
+      max-width: 760px; margin: 20px auto 0;
+      font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+      font-size: clamp(23px, 2.6vw, 29px); line-height: 1.25; color: #f7f1e4; text-wrap: balance;
+    }
     .hero-motto {
       margin: 22px auto 0;
       font-size: 13px; letter-spacing: .34em; text-transform: uppercase;
@@ -349,6 +356,9 @@
     .course .who { color: var(--gold-soft); font-size: 13px; margin-bottom: 10px; }
     .course p { color: rgba(244,239,227,.78); font-size: 15px; max-width: 70ch; }
     .course p.hw { margin-top: 8px; }
+    .course p.course-link { margin-top: 14px; }
+    .course-link a { padding: 4px 0; color: var(--gold-soft); border-bottom: 1px solid var(--line); }
+    .course-link a:hover { color: #fff; border-color: #fff; }
     .lab-try { margin-top: 20px; }
     .lab-note { margin-top: 36px; font-size: 17px; color: #f7f1e4; max-width: 60ch; }
     section.apply .wrap p.spots { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.35; max-width: 40ch; margin-bottom: 28px; color: inherit; }
@@ -576,6 +586,7 @@
       <div class="hero-inner">
         <h1 data-i18n="h1">The Canadian Dream</h1>
         <p class="hero-sub" data-i18n="heroSub">Onde as montanhas e o oceano recebem você de braços abertos.</p>
+        <p class="hero-offer" data-i18n="heroOffer">Aulas individuais de inglês para profissionais brasileiros no Canadá.</p>
         <p class="hero-motto" data-i18n="heroMotto">Invista no seu sucesso</p>
       </div>
     </section>
@@ -625,6 +636,7 @@
               <h3>The Interview Sprint</h3>
               <p class="who" data-i18n="c3who">Para quem está se preparando para entrevistas de emprego.</p>
               <p data-i18n="c3body">Duas semanas de preparação individual focada exclusivamente em entrevistas de emprego: três horas de aula por semana. Você aprende a responder às perguntas mais comuns, apresentar a sua experiência com naturalidade, demonstrar o seu valor e entender o que os empregadores canadenses esperam. Se você conseguir um emprego antes do fim do curso, as aulas que ainda não foram dadas são reembolsadas integralmente.</p>
+              <p class="course-link"><a href="/preparacao-entrevista-emprego-canada/" data-i18n="c3link">Conheça a preparação para entrevistas →</a></p>
             </div>
           </article>
           <article class="course">
@@ -949,6 +961,7 @@
         voiceTitle: "No Brasil, quando você falava, as pessoas escutavam.",
         voiceSub: "Encontre essa voz no Canadá.",
         heroSub: "Onde as montanhas e o oceano recebem você de braços abertos.",
+        heroOffer: "Aulas individuais de inglês para profissionais brasileiros no Canadá.",
         heroMotto: "Invista no seu sucesso",
         introTitle: "Cinco cursos.",
         c6who: "Para quem acabou de conseguir um emprego no Canadá.",
@@ -968,6 +981,7 @@
         c2body: "Quatro semanas, com cinco aulas individuais de 2 horas por semana. Dia a dia, trabalho, entrevistas e a confiança para prosperar no seu novo lar.",
         c3who: "Para quem está se preparando para entrevistas de emprego.",
         c3body: "Duas semanas de preparação individual focada exclusivamente em entrevistas de emprego: três horas de aula por semana. Você aprende a responder às perguntas mais comuns, apresentar a sua experiência com naturalidade, demonstrar o seu valor e entender o que os empregadores canadenses esperam. Se você conseguir um emprego antes do fim do curso, as aulas que ainda não foram dadas são reembolsadas integralmente.",
+        c3link: "Conheça a preparação para entrevistas →",
         c4who: "Para quem já mora e trabalha no Canadá e precisa migrar da fluência para a influência.",
         c4body: "Um programa contínuo, individual e sob medida para profissionais que precisam fortalecer a sua influência, presença executiva e confiança na vida profissional e social canadense.",
         chipOnboarding: "Inglês para o dia a dia",
@@ -1093,6 +1107,7 @@
         voiceTitle: "In Brazil, when you spoke, people listened.",
         voiceSub: "Find that voice in Canada.",
         heroSub: "Where mountains and oceans welcome you with open arms.",
+        heroOffer: "One-to-one English lessons for Brazilian professionals in Canada.",
         heroMotto: "Invest in your success",
         introTitle: "Five courses.",
         c6who: "For Brazilians who have just landed a job in Canada.",
@@ -1112,6 +1127,7 @@
         c2body: "Four weeks of five one-on-one 2-hour lessons a week. Everyday life, work, interviews, and the confidence to thrive in your new home.",
         c3who: "For Brazilians preparing for job interviews.",
         c3body: "Two weeks of one-on-one preparation focused entirely on job interviews: three hours of lessons a week. Learn to answer the most common questions, present your experience naturally, demonstrate your value, and understand what Canadian employers expect. If you land a job before the course ends, every lesson you haven’t taken yet is refunded in full.",
+        c3link: "More about this course (in Portuguese) →",
         c4who: "For Brazilians living and working in Canada who need to migrate from fluency to influence.",
         c4body: "An ongoing, one-on-one, tailored program for professionals who need to strengthen their influence, executive presence, and confidence in Canadian professional and social life.",
         chipOnboarding: "Everyday English",

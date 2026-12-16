@@ -38,7 +38,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clam
 .close p{font-size:16px;color:rgba(244,239,227,.88)}
 .close a{color:#fff;text-decoration:none;border-bottom:1px solid var(--line)}
 .close .motto{margin-top:14px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:24px;line-height:1.2;color:var(--cream)}
-.close .btn{margin-top:20px;border:0}
+.close .btn{margin-top:20px;border:0;color:var(--ink);white-space:normal;text-align:center;line-height:1.5}
 .back{margin-top:36px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .back a{color:var(--navy);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-weight:500}
 .lead{margin-top:18px;font-size:18px;color:#3d3d38;max-width:56ch}
