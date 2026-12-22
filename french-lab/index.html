@@ -335,7 +335,7 @@ BOOK.forEach(p => p.scripts.forEach(s => { s.part = p.part; s.partTitle = p.titl
 const byNum = n => ALL.find(s => s.num === n);
 const minutes = w => { const m = w / 140; return m < 1.25 ? "about 1 minute" : `about ${Math.round(m * 2) / 2} minutes`.replace(".5", "½"); };
 const fullText = s => s.lines.map(l => l[1]).join(" ");
-function sentencesOf(text) { return text.replace(/\s+/g, " ").replace(/\b(Mrs|Mr|Dr)\. /g, "$1§ ").match(/[^.!?]+[.!?]+["”’')]*(\s|$)|[^.!?]+$/g)?.map(x => x.trim().replace(/§/g, ".")).filter(Boolean) || [text]; }
+function sentencesOf(text) { return text.replace(/\s+/g, " ").replace(/\b(Mrs|Mr|Dr)\. /g, "$1§ ").match(/(?:[.!?]+\s+)?\S(?:[^.!?]|[.!?](?!["”’')]*(?:\s|$)))*(?:[.!?]+["”’')]*(?=\s|$)|$)/g)?.map(x => x.trim().replace(/§/g, ".")).filter(Boolean) || [text]; }
 function segsOf(s) { const out = []; s.lines.forEach((l, ti) => sentencesOf(l[1]).forEach(t => out.push({ sp: l[0], t, turn: ti, name: l[2] }))); return out; }
 
 /* local progress (this browser only) */
