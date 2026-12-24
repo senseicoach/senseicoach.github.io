@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Speaking Lab | Executive Class</title>
+<title>CELPIP Lab | Executive Class</title>
 <meta name="description" content="80 perguntas para praticar o speaking no formato do CELPIP, com respostas-modelo gravadas. Gratuito, no seu ritmo.">
 <link rel="canonical" href="https://executiveclass.ca/speaking-lab/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Executive Class">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Speaking Lab gratuito · Executive Class">
+<meta property="og:title" content="CELPIP Lab gratuito · Executive Class">
 <meta property="og:description" content="80 perguntas para praticar o speaking no formato do CELPIP, com respostas-modelo gravadas. Gratuito, no seu ritmo.">
 <meta property="og:url" content="https://executiveclass.ca/speaking-lab/">
 <meta property="og:image" content="https://executiveclass.ca/speaking-lab/og-image.jpg">
@@ -397,19 +397,20 @@ a.dl{text-decoration:none;display:inline-block}
 @media (max-width:620px){.opts{grid-template-columns:1fr}.stage{grid-template-columns:1fr;padding:11px 14px 13px;gap:8px}.stage .mstate{font-size:18px}.stage .mclock{font-size:34px}.stage .btn{padding:9px 14px}.kinds summary{grid-template-columns:30px 1fr}.kinds summary small{grid-column:2}.kinds details>div{padding-left:16px}.tests{grid-template-columns:1fr 1fr;gap:10px}.tests .tx{padding:8px 10px 10px;font-size:14.5px}.qtext{font-size:18.5px}}
 @media (prefers-reduced-motion:reduce){.stage.low .mclock{animation:none}}
 #rn .mnote{margin:0 0 16px}
+.hero .indep{font-size:15px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="shell">
   <aside id="sidebar" aria-label="Questions">
-    <div class="brand"><div class="crest" aria-hidden="true">SL</div><div><h1>Speaking Lab</h1><p>Executive Class</p></div></div>
+    <div class="brand"><div class="crest" aria-hidden="true">CL</div><div><h1>CELPIP Lab</h1><p>Executive Class</p></div></div>
     <div class="search"><label for="q" style="position:absolute;left:-9999px">Search questions</label><input id="q" type="search" placeholder="Search questions and topics"></div>
     <div class="progress-mini" id="progMini"></div>
     <nav id="nav"></nav>
   </aside>
   <div class="scrim" id="scrim"></div>
   <main>
-    <div class="topbar"><button id="menuBtn" aria-controls="sidebar" aria-expanded="false">Questions</button><strong>Speaking Lab</strong></div>
+    <div class="topbar"><button id="menuBtn" aria-controls="sidebar" aria-expanded="false">Questions</button><strong>CELPIP Lab</strong></div>
     <div class="wrap" id="view"></div>
   </main>
 </div>
@@ -560,7 +561,7 @@ function showResult(s) {
 function resultText(s) {
   const R = ST.result, pct = Math.floor(R.matched / R.graded * 100);
   const cap = (a, k) => a.length > k ? a.slice(0, k).join(", ") + ` (and ${a.length - k} more)` : a.join(", ") || "none";
-  const lines = ["Speaking Lab results", `Name: ${ST.name || "(not given)"}`, `Question: Test ${s.test}, Task ${s.i + 1}: ${s.title} (${s.T.name})`,
+  const lines = ["CELPIP Lab results", `Name: ${ST.name || "(not given)"}`, `Question: Test ${s.test}, Task ${s.i + 1}: ${s.title} (${s.T.name})`,
     `Score: ${pct}% (${R.matched} of ${R.graded} words${R.rest.length ? ", checked up to where I stopped" : ""})`, "",
     `Small words I missed: ${cap(R.small.map(([w, c]) => c > 1 ? `${w} (${c})` : w), 30)}`,
     `Other words I missed: ${cap(R.other, 40)}`, `Extra or misspelled words I wrote: ${cap(R.extra, 30)}`];
@@ -597,7 +598,7 @@ function renderProgress() {
 const here = () => location.hash.startsWith("#task-") ? location.hash.slice(6) : null;
 function renderNav(filter = "") {
   const f = filter.trim().toLowerCase(), cur = here(), curTest = cur ? (byKey(cur) || {}).test : null;
-  let html = `<button class="home-link" data-go="home" ${["", "#home"].includes(location.hash) ? 'aria-current="true"' : ""}>How the Speaking Lab works</button><button class="home-link" data-go="tests" ${location.hash.startsWith("#test") ? 'aria-current="true"' : ""}>Full practice test, 15 minutes</button>`, any = false;
+  let html = `<button class="home-link" data-go="home" ${["", "#home"].includes(location.hash) ? 'aria-current="true"' : ""}>How the CELPIP Lab works</button><button class="home-link" data-go="tests" ${location.hash.startsWith("#test") ? 'aria-current="true"' : ""}>Full practice test, 15 minutes</button>`, any = false;
   BOOK.forEach(t => {
     const items = t.items.filter(s => !f || `${s.title} ${s.T.name} ${s.q} ${t.title} test ${t.n}`.toLowerCase().includes(f));
     if (!items.length) return; any = true;
@@ -626,6 +627,7 @@ function renderHome() {
       <h2>Speak against the clock, then hear a strong answer</h2>
       <p>Eighty speaking questions in the same format as the CELPIP speaking test: ten practice tests with eight tasks each. Every question has a recorded model answer that you can listen to, transcribe and learn from.</p>
       <p>You speak first and listen second. That way, you find out what you couldn't say, and you hear exactly how to say it.</p>
+      <p class="indep">Independent practice by Executive Class. Not affiliated with CELPIP.</p>
     </div>
     <div class="mockcta"><div><h3>Take a full practice test</h3><p>Eight tasks, one after another, with the clock running. It takes 15 minutes. At the end, you can listen to your answers and hear the model answers.</p></div><button class="btn big" data-go="tests">Choose a test</button></div>
     <h3 class="sec">Practise one question at a time</h3>
@@ -638,7 +640,7 @@ function renderHome() {
     <p class="sub">Each task has its own preparation time and speaking time. Choose one kind to see its ten questions.</p>
     <div class="kinds">${TASKS.map((t, i) => `<details><summary><b>${i + 1}</b><span>${esc(t.name)}</span><small>${i === 4 ? "60 s to choose, 60 s to prepare" : `${PREP[i]} s to prepare`}, ${SPEAK[i]} s to speak</small></summary><div><p>${esc(t.about)}</p><ol>${BOOK.map(b => { const s = b.items[i]; return `<li><button data-go="task-${s.k}"><span>Test ${b.n}</span><span>${esc(s.title)}</span><span class="ck">${DONE.has(s.k) ? "✓" : ""}</span></button></li>`; }).join("")}</ol></div></details>`).join("")}</div>
     <div class="notice"><h3>Don't memorize the answers</h3><p>The model answers show you how to organize your ideas and use your time. Your own answers should use your own stories. Learn the phrases, not the speeches.</p></div>
-    <div class="notice"><h3>This is independent practice</h3><p>The Speaking Lab isn't affiliated with or endorsed by CELPIP. All the questions, answers and pictures were created for this lab. The model answers aim at about Level 9, but no official rater has scored them, and the lab doesn't give you a score. For the official rules and sample tests, see <a href="https://www.celpip.ca/" rel="noopener">celpip.ca</a>.</p></div>
+    <div class="notice"><h3>This is independent practice</h3><p>The CELPIP Lab is made by Executive Class. It isn't affiliated with or endorsed by CELPIP or Prometric, the company that runs the test. All the questions, answers and pictures were created for this lab. The model answers aim at about Level 9, but no official rater has scored them, and the lab doesn't give you a score. For the official rules and sample tests, see <a href="https://www.celpip.ca/" rel="noopener">celpip.ca</a>.</p></div>
     <div class="notice"><h3>The people and stories are fictional</h3><p>The voices are computer-generated, and the situations are invented for speaking and listening practice.</p></div>
     <p class="resetrow">Your progress is saved in this browser only, and your voice recordings are never uploaded. <button class="linkbtn" id="reset">Clear my progress</button></p>
   </section>`;
@@ -746,7 +748,7 @@ function timeNote(x) {
 const recCheck = () => canRec() ? `<label class="check mrec"><input type="checkbox" id="mrec" ${PREF.rec ? "checked" : ""}> <span>Record my voice so I can listen after. <small>Recordings stay on this device. Nothing is uploaded.</small></span></label>` : `<p class="hint">This browser can't record, but you can still practise out loud with the clock.</p>`;
 const wireRec = () => { if ($("#mrec")) $("#mrec").onchange = e => { PREF.rec = e.target.checked; savePref(); }; };
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
-const takeHTML = (x, label, tag) => `<div class="recbox"><h5>${label}</h5>${x.take ? `<audio controls src="${x.take.url}"></audio>` : ""}<p class="recnote">${esc(timeNote(x))}</p>${x.take ? `<a class="btn secondary dl" href="${x.take.url}" download="speaking-lab-test-${x.s.test}-task-${x.s.i + 1}-${tag}.${x.take.ext}">Download this recording</a>` : ""}</div>`;
+const takeHTML = (x, label, tag) => `<div class="recbox"><h5>${label}</h5>${x.take ? `<audio controls src="${x.take.url}"></audio>` : ""}<p class="recnote">${esc(timeNote(x))}</p>${x.take ? `<a class="btn secondary dl" href="${x.take.url}" download="celpip-lab-test-${x.s.test}-task-${x.s.i + 1}-${tag}.${x.take.ext}">Download this recording</a>` : ""}</div>`;
 const checksHTML = (s, id) => `<div class="mchecks">${s.T.check.map((c, j) => `<label class="check"><input type="checkbox" data-c="${id}:${j}"> ${esc(c)}</label>`).join("")}</div>`;
 function wireChecks() { document.querySelectorAll("[data-c]").forEach(c => { const [id, j] = c.dataset.c.split(":"), v = store.get("chk:" + id, []); c.checked = !!v[j]; c.onchange = () => { const v = store.get("chk:" + id, []); v[j] = c.checked; store.set("chk:" + id, v); }; }); }
 
@@ -911,7 +913,7 @@ function renderReview() {
     <p class="sub">You answered ${plural(R.takes.length, "task")} in Practice Test ${R.n} and spoke for ${clock(total)}. ${any ? "Listen to each answer, tick what you did well, and then hear the model answer." : "Tick what you did well, and then hear the model answer."}</p>
     ${any ? `<p class="mnote">Your recordings disappear when you close or refresh this page. Download any that you want to keep or share with your teacher.</p>` : ""}
     ${R.takes.map((x, i) => `<article class="mrev"><p class="mcount">Task ${i + 1}: ${esc(x.s.T.name)}</p><h3>${esc(x.s.title)}</h3>${x.take ? `<audio controls src="${x.take.url}"></audio>` : ""}<p class="recnote">${esc(timeNote(x))}</p>${recap(x.s, false)}${checksHTML(x.s, `${x.s.k}:t`)}
-      <div class="actions"><button class="btn secondary" data-m="${i}" aria-expanded="false">Show the model answer</button>${x.take ? `<a class="btn secondary dl" href="${x.take.url}" download="speaking-lab-test-${R.n}-task-${i + 1}.${x.take.ext}">Download my recording</a>` : ""}</div>
+      <div class="actions"><button class="btn secondary" data-m="${i}" aria-expanded="false">Show the model answer</button>${x.take ? `<a class="btn secondary dl" href="${x.take.url}" download="celpip-lab-test-${R.n}-task-${i + 1}.${x.take.ext}">Download my recording</a>` : ""}</div>
       <div class="model" id="mm${i}" hidden>${paragraphs(x.s)}<audio controls preload="none" src="audio/${x.s.k}.mp3"></audio><div class="actions"><button class="btn secondary" data-go="task-${x.s.k}">Practise this question</button></div></div></article>`).join("")}
     <div class="actions mact"><button class="btn big" id="mre">Take this test again</button><button class="btn secondary" id="mnew">Choose another test</button></div></section>`;
   document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { const m = $("#mm" + b.dataset.m); m.hidden = !m.hidden; b.textContent = m.hidden ? "Show the model answer" : "Hide the model answer"; b.setAttribute("aria-expanded", String(!m.hidden)); });

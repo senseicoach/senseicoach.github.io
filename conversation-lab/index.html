@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Conversation Lab | Executive Class</title>
+<title>IELTS Lab | Executive Class</title>
 <meta name="description" content="200 perguntas para praticar o speaking no formato do IELTS, com as perguntas do examinador e respostas-modelo gravadas. Gratuito, no seu ritmo.">
 <link rel="canonical" href="https://executiveclass.ca/conversation-lab/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Executive Class">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Conversation Lab gratuito · Executive Class">
+<meta property="og:title" content="IELTS Lab gratuito · Executive Class">
 <meta property="og:description" content="200 perguntas para praticar o speaking no formato do IELTS, com as perguntas do examinador e respostas-modelo gravadas. Gratuito, no seu ritmo.">
 <meta property="og:url" content="https://executiveclass.ca/conversation-lab/">
 <meta property="og:image" content="https://executiveclass.ca/conversation-lab/og-image.jpg">
@@ -397,6 +397,7 @@ a.dl{text-decoration:none;display:inline-block}
 @media (max-width:620px){.opts{grid-template-columns:1fr}.stage{grid-template-columns:1fr;padding:11px 14px 13px;gap:8px}.stage .mstate{font-size:18px}.stage .mclock{font-size:34px}.stage .btn{padding:9px 14px}.kinds summary{grid-template-columns:30px 1fr}.kinds summary small{grid-column:2}.kinds details>div{padding-left:16px}.tests{grid-template-columns:1fr 1fr;gap:10px}.tests .tx{padding:8px 10px 10px;font-size:14.5px}.qtext{font-size:18.5px}}
 @media (prefers-reduced-motion:reduce){.stage.low .mclock{animation:none}}
 #rn .mnote{margin:0 0 16px}
+.hero .indep{font-size:15px;color:var(--muted)}
 nav li button .pt{font-size:12.5px;white-space:nowrap}
 nav li button{grid-template-columns:46px 1fr auto!important}
 .cue{border:2px solid var(--part);border-radius:12px;padding:18px 20px;margin:0 0 16px;background:var(--white);font-size:17px}
@@ -418,19 +419,20 @@ nav li button{grid-template-columns:46px 1fr auto!important}
 .tests img{aspect-ratio:300/190}
 [hidden]{display:none!important}
 .tests button{display:flex;flex-direction:column;justify-content:flex-start}
+.hero .indep{font-size:15px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="shell">
   <aside id="sidebar" aria-label="Questions">
-    <div class="brand"><div class="crest" aria-hidden="true">CL</div><div><h1>Conversation Lab</h1><p>Executive Class</p></div></div>
+    <div class="brand"><div class="crest" aria-hidden="true">IL</div><div><h1>IELTS Lab</h1><p>Executive Class</p></div></div>
     <div class="search"><label for="q" style="position:absolute;left:-9999px">Search questions</label><input id="q" type="search" placeholder="Search questions and topics"></div>
     <div class="progress-mini" id="progMini"></div>
     <nav id="nav"></nav>
   </aside>
   <div class="scrim" id="scrim"></div>
   <main>
-    <div class="topbar"><button id="menuBtn" aria-controls="sidebar" aria-expanded="false">Questions</button><strong>Conversation Lab</strong></div>
+    <div class="topbar"><button id="menuBtn" aria-controls="sidebar" aria-expanded="false">Questions</button><strong>IELTS Lab</strong></div>
     <div class="wrap" id="view"></div>
   </main>
 </div>
@@ -584,7 +586,7 @@ function showResult(s) {
 function resultText(s) {
   const R = ST.result, pct = Math.floor(R.matched / R.graded * 100);
   const cap = (a, k) => a.length > k ? a.slice(0, k).join(", ") + ` (and ${a.length - k} more)` : a.join(", ") || "none";
-  const lines = ["Conversation Lab results", `Name: ${ST.name || "(not given)"}`, `Practice set: Test ${s.test}, Part ${s.p}: ${s.title}`,
+  const lines = ["IELTS Lab results", `Name: ${ST.name || "(not given)"}`, `Practice set: Test ${s.test}, Part ${s.p}: ${s.title}`,
     `Score: ${pct}% (${R.matched} of ${R.graded} words${R.rest.length ? ", checked up to where I stopped" : ""})`, "",
     `Small words I missed: ${cap(R.small.map(([w, c]) => c > 1 ? `${w} (${c})` : w), 30)}`,
     `Other words I missed: ${cap(R.other, 40)}`, `Extra or misspelled words I wrote: ${cap(R.extra, 30)}`];
@@ -621,7 +623,7 @@ function renderProgress() {
 const here = () => location.hash.startsWith("#set-") ? location.hash.slice(5) : null;
 function renderNav(filter = "") {
   const f = filter.trim().toLowerCase(), cur = here(), curTest = cur ? (byKey(cur) || {}).test : null;
-  let html = `<button class="home-link" data-go="home" ${["", "#home"].includes(location.hash) ? 'aria-current="true"' : ""}>How the Conversation Lab works</button><button class="home-link" data-go="tests" ${location.hash.startsWith("#test") ? 'aria-current="true"' : ""}>Full practice test</button>`, any = false;
+  let html = `<button class="home-link" data-go="home" ${["", "#home"].includes(location.hash) ? 'aria-current="true"' : ""}>How the IELTS Lab works</button><button class="home-link" data-go="tests" ${location.hash.startsWith("#test") ? 'aria-current="true"' : ""}>Full practice test</button>`, any = false;
   BOOK.forEach(t => {
     const items = t.units.filter(s => !f || `${s.title} ${s.T.name} part ${s.p} ${s.qs.join(" ")} ${t.title} test ${t.n}`.toLowerCase().includes(f));
     if (!items.length) return; any = true;
@@ -650,6 +652,7 @@ function renderHome() {
       <h2>Talk to an examiner, then hear a strong answer</h2>
       <p>This is speaking practice in the format of the IELTS speaking test. The examiner's questions are recorded, so you have to listen, think and answer out loud, as you would in the room.</p>
       <p>There are ten practice tests with 20 questions each. Every test has its own speaker, who answers all the questions and tells one unusual story. You can listen to the answers, transcribe them and learn from them.</p>
+      <p class="indep">Independent practice by Executive Class. Not affiliated with IELTS.</p>
     </div>
     <div class="mockcta"><div><h3>Take a full practice test</h3><p>All three parts, one after another, in about 11 to 14 minutes. At the end, you can listen to your answers and hear the model answers.</p></div><button class="btn big" data-go="tests">Choose a test</button></div>
     <h3 class="sec">Practise one set at a time</h3>
@@ -662,7 +665,7 @@ function renderHome() {
     <p class="sub">Choose a part to see all of its sets.</p>
     <div class="kinds">${PARTS.map((t, i) => `<details><summary><b>${i + 1}</b><span>${esc(t.name)}</span><small>${esc(t.time)}</small></summary><div><p>${esc(t.about)} ${esc(t.aim)}</p><ol>${ALL.filter(s => s.p === i + 1).map(s => `<li><button data-go="set-${s.k}"><span>Test ${s.test}</span><span>${esc(s.title)}</span><span class="ck">${DONE.has(s.k) ? "✓" : ""}</span></button></li>`).join("")}</ol></div></details>`).join("")}</div>
     <div class="notice"><h3>Don't memorize the answers</h3><p>Examiners notice a speech that was learned by heart. Use the model answers to see how a good answer is built, and borrow the phrases. Then tell your own stories.</p></div>
-    <div class="notice"><h3>This is independent practice</h3><p>The Conversation Lab isn't affiliated with or endorsed by IELTS or the organizations that own it. All the questions and answers were created for this lab. The model answers aim at Band 7 or higher, but no IELTS examiner has rated them, and the lab doesn't give you a score. For the official rules and sample tests, see <a href="https://ielts.org/" rel="noopener">ielts.org</a>.</p></div>
+    <div class="notice"><h3>This is independent practice</h3><p>The IELTS Lab is made by Executive Class. It isn't affiliated with or endorsed by IELTS or the organizations that own it. All the questions and answers were created for this lab. The model answers aim at Band 7 or higher, but no IELTS examiner has rated them, and the lab doesn't give you a score. For the official rules and sample tests, see <a href="https://ielts.org/" rel="noopener">ielts.org</a>.</p></div>
     <div class="notice"><h3>The people and stories are fictional</h3><p>The voices are computer-generated, and the stories were invented for speaking and listening practice.</p></div>
     <p class="resetrow">Your progress is saved in this browser only, and your voice recordings are never uploaded. <button class="linkbtn" id="reset">Clear my progress</button></p>
   </section>`;
@@ -779,7 +782,7 @@ function timeNote(x) {
 }
 const recCheck = () => canRec() ? `<label class="check mrec"><input type="checkbox" id="mrec" ${PREF.rec ? "checked" : ""}> <span>Record my voice so I can listen after. <small>Recordings stay on this device. Nothing is uploaded.</small></span></label>` : `<p class="hint">This browser can't record, but you can still practise out loud.</p>`;
 const wireRec = () => { if ($("#mrec")) $("#mrec").onchange = e => { PREF.rec = e.target.checked; savePref(); }; };
-const playerHTML = (x, tag) => `${x.take ? `<audio controls src="${x.take.url}"></audio>` : ""}<p class="recnote">${esc(timeNote(x))}${x.take ? ` <a href="${x.take.url}" download="conversation-lab-${x.s.k}-question-${x.q + 1}-${tag}.${x.take.ext}">Download</a>` : ""}</p>`;
+const playerHTML = (x, tag) => `${x.take ? `<audio controls src="${x.take.url}"></audio>` : ""}<p class="recnote">${esc(timeNote(x))}${x.take ? ` <a href="${x.take.url}" download="ielts-lab-${x.s.k}-question-${x.q + 1}-${tag}.${x.take.ext}">Download</a>` : ""}</p>`;
 const checksHTML = (s, id) => `<div class="mchecks">${s.T.check.map((c, j) => `<label class="check"><input type="checkbox" data-c="${id}:${j}"> ${esc(c)}</label>`).join("")}</div>`;
 function wireChecks() { document.querySelectorAll("[data-c]").forEach(c => { const p = c.dataset.c.split(":"), j = p.pop(), id = "chk:" + p.join(":"), v = store.get(id, []); c.checked = !!v[j]; c.onchange = () => { const v = store.get(id, []); v[j] = c.checked; store.set(id, v); }; }); }
 document.addEventListener("play", e => { if (e.target.closest && e.target.closest("#view")) document.querySelectorAll("#view audio").forEach(o => o !== e.target && o.pause()); }, true);
