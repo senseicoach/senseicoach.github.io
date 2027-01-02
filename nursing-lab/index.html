@@ -359,9 +359,25 @@ function segsOf(s) { const out = []; s.lines.forEach((l, ti) => sentencesOf(l[1]
 
 /* local progress (this browser only) */
 const store = {
-  get(k, d) { try { const v = localStorage.getItem("nl1:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem("nl1:" + k, JSON.stringify(v)); } catch {} }
+  get(k, d) { try { const v = localStorage.getItem("nur1:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("nur1:" + k, JSON.stringify(v)); } catch {} }
 };
+/* Until Jan 2, 2027 this lab and the Networking Lab both saved under "nl1:". Move only the work that clearly belongs here. */
+(() => {
+  if (store.get("moved", 0)) return;
+  const old = k => { try { return JSON.parse(localStorage.getItem("nl1:" + k)); } catch { return null; } };
+  const words = t => String(t || "").toLowerCase().match(/[a-z]{4,}/g) || [];
+  const wasDone = old("done") || [], done = [];
+  ALL.forEach(s => {
+    const mine = words(old("ans:" + s.num)), script = new Set(words(fullText(s)));
+    if (!old("qa:" + s.num) && !(mine.length > 7 && mine.filter(w => script.has(w)).length / mine.length > .6)) return;
+    ["ans:", "gist:", "mine:", "qa:"].map(k => k + s.num).concat(`rsp:${s.num}:0`, `rsp:${s.num}:1`).forEach(k => { const v = old(k); if (v !== null) store.set(k, v); });
+    if (wasDone.includes(s.num)) done.push(s.num);
+  });
+  ["name", "pref"].forEach(k => { const v = old(k); if (v !== null) store.set(k, v); });
+  if (done.length) store.set("done", done);
+  store.set("moved", 1);
+})();
 let DONE = new Set(store.get("done", []));
 const markDone = n => { DONE.add(n); store.set("done", [...DONE]); renderProgress(); };
 
